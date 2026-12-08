@@ -91,10 +91,10 @@ NavMeshProjectSettings:
       m_Flags: 0
   - serializedVersion: 3
     agentTypeID: -1372625422
-    agentRadius: 1.5
-    agentHeight: 2
-    agentSlope: 40
-    agentClimb: 0.4
+    agentRadius: 1.6
+    agentHeight: 1.6
+    agentSlope: 25.9
+    agentClimb: 0.7
     ledgeDropHeight: 0
     maxJumpAcrossDistance: 5
     minRegionArea: 2
