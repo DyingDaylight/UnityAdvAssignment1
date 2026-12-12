@@ -16,38 +16,37 @@ public class AgentController : MonoBehaviour
     
     private void Awake()
     {
+        if (agent == null)
+            agent = GetComponent<NavMeshAgent>();
+        
         int areaIndex = NavMesh.GetAreaFromName("Gravel");
         agent.SetAreaCost(areaIndex, gravelCost);
     }
     
     private void Start()
     {
-        agent.SetDestination(target.position);
+        if (target != null)
+            MoveTo(target.position);
+    }
+
+    public void MoveTo(Vector3 destination)
+    {
+        destinationReached = false;
+        agent.SetDestination(destination);
     }
 
     private void Update()
     {
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+        if (destinationReached || target == null)
+            return;
 
-            Debug.Log("Mouse clicked");
-            
-            if (Physics.Raycast(ray, out RaycastHit hit))
-            {
-                agent.SetDestination(hit.point);
-                destinationReached = false;
-                Debug.Log("Hit " + hit.point);
-            }
-        }
-        
-        if (!destinationReached && !agent.pathPending &&
+        if (!agent.pathPending &&
             agent.hasPath &&
             agent.pathStatus == NavMeshPathStatus.PathComplete &&
-            agent.remainingDistance <= Mathf.Max(agent.stoppingDistance, 0.5f))
+            agent.remainingDistance <= Mathf.Max(agent.stoppingDistance, 0.5f) &&
+            Vector3.Distance(transform.position, target.position) <= 1.5f)
         {
             destinationReached = true;
-            Debug.Log("Reached destination!");
             OnDestinationReached?.Invoke(gameObject.name);
         }
     }

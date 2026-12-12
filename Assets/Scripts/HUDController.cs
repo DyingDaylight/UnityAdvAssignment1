@@ -42,7 +42,7 @@ public class HUDController : MonoBehaviour
 
     private IEnumerator HidePopup()
     {
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(popUpDuration);
         popUpPanel.SetActive(false);
     }
 }
